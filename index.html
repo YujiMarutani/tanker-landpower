@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タンカーを止めても戦争は止まらない──ランドパワーが「時間」で海洋封鎖を無効化する理由</title>
+
+<!-- OGP -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="タンカーを止めても戦争は止まらない">
+<meta property="og:description" content="ホルムズ海峡封鎖とパイプラインの時間積分──ランドパワーはいかにしてシーパワーの封鎖戦術を無効化するのか。中東「時間戦争」の本質を読む。">
+<meta property="og:image" content="https://og-image-placeholder.vercel.app/タンカーを止めても戦争は止まらない.png">
+<meta property="og:locale" content="ja_JP">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="タンカーを止めても戦争は止まらない">
+<meta name="twitter:description" content="ランドパワーが「時間」で海洋封鎖を無効化する理由。パイプラインという時間戦略の本質。">
+
+<!-- Favicon: SVG inline -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230e0c0a'/><text x='5' y='24' font-size='22' fill='%23c9952a'>⚓</text></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;900&family=Noto+Sans+JP:wght@300;400;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0c0a;
+    --paper: #f5f0e8;
+    --cream: #ede7d5;
+    --rust: #b84c2e;
+    --gold: #c9952a;
+    --steel: #4a5568;
+    --rule: #c8b89a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    border-bottom: 3px double var(--ink);
+    padding: 18px 0 12px;
+    text-align: center;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 4px,
+      rgba(255,255,255,0.02) 4px,
+      rgba(255,255,255,0.02) 8px
+    );
+  }
+
+  .pub-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: rgba(245,240,232,0.45);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .pub-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(11px, 1.5vw, 14px);
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .issue-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 3px 1fr;
+    gap: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 40px 50px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rule), transparent);
+  }
+
+  .hero-rule {
+    background: var(--rule);
+    margin: 0 30px;
+    align-self: stretch;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 30px;
+  }
+
+  .kicker {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .kicker::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 900;
+    font-size: clamp(22px, 3.5vw, 38px);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .deck {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--steel);
+    font-weight: 300;
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .hero-right {
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* PULL QUOTE HERO */
+  .pull-mega {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pull-mega::before {
+    content: '❝';
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    font-size: 120px;
+    color: rgba(201,149,42,0.12);
+    font-family: 'DM Serif Display', serif;
+    line-height: 1;
+  }
+
+  .pull-mega-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(16px, 2.2vw, 22px);
+    line-height: 1.55;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+    color: var(--paper);
+  }
+
+  .pull-mega-attr {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-top: 18px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .data-strip {
+    background: var(--rust);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: var(--paper);
+  }
+
+  .data-cell {
+    background: var(--rust);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .data-num {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: bold;
+    color: var(--paper);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .data-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 9px;
+    color: rgba(245,240,232,0.75);
+    letter-spacing: 0.05em;
+  }
+
+  /* ARTICLE BODY */
+  .article-body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 40px 60px;
+  }
+
+  /* Section header */
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 16px;
+    margin: 50px 0 28px;
+    border-top: 2px solid var(--ink);
+    padding-top: 16px;
+  }
+
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--rule);
+    font-style: italic;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(15px, 2vw, 20px);
+    font-weight: 900;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* 2-col layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .one-col p {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13.5px;
+    line-height: 2;
+    color: #2d2926;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  .col p {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    line-height: 2;
+    color: #2d2926;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+
+  /* Inline data box */
+  .data-box {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold);
+    padding: 20px 22px;
+    margin: 20px 0;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .data-box-title {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--rule);
+    font-size: 11px;
+    color: var(--ink);
+  }
+
+  .data-row:last-child { border-bottom: none; }
+
+  .data-row .val {
+    font-weight: bold;
+    color: var(--rust);
+    font-size: 13px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 16px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #2d2926;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    background: var(--rust);
+    border-radius: 50%;
+  }
+
+  .tl-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--rust);
+    font-weight: bold;
+    margin-right: 8px;
+  }
+
+  /* Pullquote inline */
+  .pullquote {
+    float: right;
+    width: 42%;
+    margin: 0 0 24px 28px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0 16px;
+  }
+
+  .pullquote-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* Vs. comparison */
+  .versus {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    margin: 24px 0;
+    border: 1px solid var(--rule);
+  }
+
+  .vs-col {
+    padding: 22px 20px;
+  }
+
+  .vs-col.left { background: var(--cream); }
+  .vs-col.right { background: var(--ink); color: var(--paper); }
+
+  .vs-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rust);
+    color: var(--paper);
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    padding: 0 12px;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.1em;
+  }
+
+  .vs-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--gold);
+  }
+
+  .vs-col.right .vs-title { color: var(--gold); }
+
+  .vs-item {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: inherit;
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .vs-item::before {
+    content: '▸';
+    color: var(--rust);
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .vs-col.right .vs-item::before { color: var(--gold); }
+
+  /* Fate table */
+  .fate-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+  }
+
+  .fate-table th {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: normal;
+  }
+
+  .fate-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 300;
+    line-height: 1.6;
+    vertical-align: top;
+  }
+
+  .fate-table tr:nth-child(even) td { background: var(--cream); }
+  .fate-table tr:nth-child(odd) td { background: var(--paper); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  .badge-win { background: var(--gold); color: var(--ink); }
+  .badge-lose { background: var(--rust); color: var(--paper); }
+
+  /* Quote block */
+  .quote-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 36px;
+    margin: 32px 0;
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '❝';
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px;
+    color: rgba(201,149,42,0.2);
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .quote-block-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+  }
+
+  .quote-block-attr {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* Conclusion */
+  .conclusion {
+    border-top: 3px double var(--ink);
+    border-bottom: 3px double var(--ink);
+    padding: 32px 0;
+    margin: 40px 0;
+    text-align: center;
+  }
+
+  .conclusion-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 20px;
+  }
+
+  .conclusion-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(16px, 2.5vw, 26px);
+    font-weight: 900;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+
+  .conclusion-sub {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--steel);
+    line-height: 1.9;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    color: var(--steel);
+    background: transparent;
+  }
+
+  /* Equation */
+  .equation {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    line-height: 2;
+    color: var(--ink);
+    overflow-x: auto;
+  }
+
+  .eq-line {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted var(--rule);
+    padding: 4px 0;
+  }
+
+  .eq-line:last-child { border-bottom: none; font-weight: bold; color: var(--rust); }
+
+  .eq-label { color: var(--steel); }
+  .eq-val { color: var(--ink); }
+
+  hr.ornament {
+    border: none;
+    text-align: center;
+    margin: 32px 0;
+    color: var(--rule);
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0.3em;
+    overflow: visible;
+  }
+
+  hr.ornament::after {
+    content: '— ◆ —';
+    color: var(--rule);
+  }
+
+  @media (max-width: 700px) {
+    .masthead { padding: 14px 16px 10px; }
+    .pub-name { font-size: 10px; letter-spacing: 0.2em; }
+    .hero { grid-template-columns: 1fr; padding: 28px 20px 24px; gap: 24px; }
+    .hero-rule { display: none; }
+    .hero-left { padding-right: 0; }
+    .hero-right { padding-left: 0; }
+    h1 { font-size: clamp(20px, 6vw, 28px); }
+    .pull-mega { padding: 24px 20px; }
+    .pull-mega::before { font-size: 80px; }
+    .data-strip { grid-template-columns: repeat(3, 1fr); }
+    .data-num { font-size: 16px; }
+    .data-label { font-size: 8px; }
+    .article-body { padding: 0 20px 40px; }
+    .section-num { font-size: 36px; }
+    .two-col { grid-template-columns: 1fr; gap: 0; }
+    .pullquote { float: none; width: 100%; margin: 16px 0; }
+    .versus { grid-template-columns: 1fr; }
+    .vs-divider { writing-mode: horizontal-tb; padding: 8px 16px; font-size: 14px; }
+    .fate-table { font-size: 11px; }
+    .fate-table th, .fate-table td { padding: 8px 10px; }
+    .quote-block { padding: 24px 20px; }
+    .quote-block::before { font-size: 60px; }
+    .conclusion-text { font-size: clamp(15px, 5vw, 20px); }
+    .equation { font-size: 11px; }
+    .tags { gap: 6px; }
+    .tag { font-size: 8px; padding: 3px 8px; }
+  }
+
+  @media (max-width: 400px) {
+    .data-strip { grid-template-columns: 1fr; gap: 1px; }
+    .hero { padding: 20px 16px; }
+    .article-body { padding: 0 16px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="pub-line">Geopolitical Intelligence Review</div>
+  <div class="pub-name">Land & Sea Power Quarterly</div>
+  <div class="issue-line">Analysis · Energy Security · Strategic Studies</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker">地政学的分析</div>
+    <h1>タンカーを止めても<br>戦争は止まらない<em>──</em><br>ランドパワーが<br>「時間」で海洋封鎖を<br>無効化する理由</h1>
+    <p class="deck">
+      ホルムズ海峡が機能不全に陥ったとき、世界は海上輸送の脆弱性を再認識した。しかし問うべき問いは別にある。パイプラインという「陸に敷かれたタンカー艦隊」が時間積分で海峡封鎖を凌駕するとき、シーパワーの武器はいかに無力化されるのか。
+    </p>
+  </div>
+
+  <div class="hero-rule"></div>
+
+  <div class="hero-right">
+    <div class="pull-mega">
+      <p class="pull-mega-text">海峡封鎖は瞬間戦術に過ぎない。パイプラインは24時間稼働する時間戦略であり、ランドパワーはその時間軸で敵を凌駕する。</p>
+      <div class="pull-mega-attr">Core Argument</div>
+    </div>
+    <div class="data-strip">
+      <div class="data-cell">
+        <span class="data-num">200万</span>
+        <span class="data-label">バレル／日<br>48インチ管</span>
+      </div>
+      <div class="data-cell">
+        <span class="data-num">6,000万</span>
+        <span class="data-label">バレル<br>30日間積分</span>
+      </div>
+      <div class="data-cell">
+        <span class="data-num">24h</span>
+        <span class="data-label">パイプライン<br>稼働連続性</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BODY -->
+<main class="article-body">
+
+  <!-- INTRO -->
+  <div class="one-col">
+    <p>
+      イラン戦争でホルムズ海峡が事実上の機能不全に近づき、世界は改めて「海上輸送の脆弱性」を思い知らされた。しかし、ここで浮かび上がる本質的な問いがある——タンカーが止まったとき、ランドパワー国家はどうやってエネルギーを運ぶのか。パイプラインで本当に代替できるのか。
+    </p>
+    <p>
+      この問いは単なる物流の話ではない。ランドパワーとシーパワー、二つの文明OSの根本的差異に直結する問題である。
+    </p>
+  </div>
+
+  <hr class="ornament">
+
+  <!-- SECTION 1 -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">タンカーは「瞬間最大量」では最強だが、時間に弱い</div>
+  </div>
+
+  <div class="two-col">
+    <div class="col">
+      <p>VLCC（200万バレル級超大型タンカー）は圧倒的な積載量を誇る。しかし時間軸で評価すると、その構造的弱点が浮かび上がる。</p>
+      <p>積み込みに1〜2日、航行に数日から数週間、荷下ろしに1日を要する。天候・渋滞・海峡封鎖による遅延は常態的であり、戦争が始まれば一発で止まる。</p>
+      <p>つまりタンカーとは<strong>「瞬間的に大量を運べるが、連続性がない」</strong>という構造的弱点を抱えた輸送手段である。</p>
+    </div>
+    <div class="col">
+      <div class="data-box">
+        <span class="data-box-title">VLCCの時間コスト構造</span>
+        <div class="data-row"><span>積み込み</span><span class="val">1〜2日</span></div>
+        <div class="data-row"><span>航行（湾岸→日本）</span><span class="val">14〜21日</span></div>
+        <div class="data-row"><span>荷下ろし</span><span class="val">1日</span></div>
+        <div class="data-row"><span>封鎖リスク</span><span class="val">全停止</span></div>
+        <div class="data-row"><span>有事稼働率</span><span class="val">0%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">パイプラインは「瞬間量は小さいが、時間積分で圧勝する」</div>
+  </div>
+
+  <div class="one-col">
+    <div class="pullquote">
+      <div class="pullquote-text">パイプラインは「陸上に敷かれたタンカー艦隊」として機能する。</div>
+    </div>
+    <p>
+      48インチ級パイプラインは理論上、200万バレル／日を流送できる。これは「VLCC 1隻分を毎日流す」計算だ。そして連続稼働する時間積分が、シーパワーの封鎖戦略を根底から覆す。
+    </p>
+  </div>
+
+  <div class="equation">
+    <div class="eq-line"><span class="eq-label">1日</span><span class="eq-val">200万バレル</span></div>
+    <div class="eq-line"><span class="eq-label">10日</span><span class="eq-val">2,000万バレル</span></div>
+    <div class="eq-line"><span class="eq-label">30日</span><span class="eq-val">6,000万バレル</span></div>
+    <div class="eq-line"><span class="eq-label">100日</span><span class="eq-val">2億バレル ＝ 海洋封鎖を凌駕</span></div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">だからランドパワーは「時間」を味方につける</div>
+  </div>
+
+  <div class="versus">
+    <div class="vs-col left">
+      <div class="vs-title">シーパワーの武器</div>
+      <div class="vs-item">海峡封鎖は瞬間的に強力</div>
+      <div class="vs-item">タンカーを止めれば即効果</div>
+      <div class="vs-item">瞬間戦術として機能</div>
+      <div class="vs-item">維持コストが高く、長期困難</div>
+    </div>
+    <div class="vs-divider">vs</div>
+    <div class="vs-col right">
+      <div class="vs-title">ランドパワーの応答</div>
+      <div class="vs-item">パイプラインは24時間稼働し続ける</div>
+      <div class="vs-item">時間積分で封鎖効果を希釈</div>
+      <div class="vs-item">時間戦略として機能</div>
+      <div class="vs-item">一度敷設すれば低コストで持続</div>
+    </div>
+  </div>
+
+  <div class="one-col">
+    <p>
+      海峡封鎖はシーパワーの「瞬間戦術」である。対してランドパワーは「時間積分」で対抗する。タンカーは止まる、しかしパイプラインは24時間稼働し続ける。つまりランドパワーは「時間」というOSを武器に、シーパワーの戦術的優位を戦略的に無効化する。
+    </p>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">中東で起きているのは「時間戦争」である</div>
+  </div>
+
+  <div class="two-col">
+    <div class="col">
+      <p>ホルムズ海峡が止まるとき、各国の命運はパイプライン保有の有無で決定的に分かれる。時間を味方につけた国だけが生き残る——それが今次の戦争の本質だ。</p>
+    </div>
+    <div class="col">
+      <p>これはエネルギー物流の問題ではない。ランドパワー的な時間戦略を持つ国家が、シーパワーの封鎖という瞬間戦術に打ち勝つ、文明OS間の戦争である。</p>
+    </div>
+  </div>
+
+  <table class="fate-table">
+    <thead>
+      <tr>
+        <th>国・地域</th>
+        <th>パイプライン能力</th>
+        <th>有事判定</th>
+        <th>理由</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>サウジアラビア</strong></td>
+        <td>500万バレル／日（東西幹線）</td>
+        <td><span class="badge badge-win">生き残る</span></td>
+        <td>時間が徹底的に味方する</td>
+      </tr>
+      <tr>
+        <td><strong>UAE</strong></td>
+        <td>150万バレル／日（HABSANライン）</td>
+        <td><span class="badge badge-win">生き残る</span></td>
+        <td>ホルムズ迂回路確保済み</td>
+      </tr>
+      <tr>
+        <td><strong>イラン</strong></td>
+        <td>内陸輸出管が脆弱</td>
+        <td><span class="badge badge-lose">詰む</span></td>
+        <td>時間が敵に転化する</td>
+      </tr>
+      <tr>
+        <td><strong>イラク</strong></td>
+        <td>北部パイプラインが紛争で機能不全</td>
+        <td><span class="badge badge-lose">詰む</span></td>
+        <td>代替輸出路が存在しない</td>
+      </tr>
+      <tr>
+        <td><strong>カタール</strong></td>
+        <td>LNGはパイプライン代替不可</td>
+        <td><span class="badge badge-lose">詰む</span></td>
+        <td>LNG積出港が海峡依存</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">呉越同舟はランドパワーの宿命</div>
+  </div>
+
+  <div class="quote-block">
+    <p class="quote-block-jp">夫呉人与越人相悪也、当其同舟而済而遇風、其相救也、如左右手</p>
+    <div class="quote-block-attr">孫子 · 九地篇 ── ランドパワーのOSそのもの</div>
+  </div>
+
+  <div class="one-col">
+    <p>
+      これは単なる寓話ではない。ランドパワーのOSそのものだ。国境が地続きである以上、緩衝地帯の維持が生存条件となり、敵でも協力しなければ共倒れになる。
+    </p>
+  </div>
+
+  <div class="data-box">
+    <span class="data-box-title">ランドパワー的「呉越同舟」の現代的事例</span>
+    <div class="data-row"><span>イラン × イラク</span><span class="val">国境管理・水資源</span></div>
+    <div class="data-row"><span>トルコ × イラン</span><span class="val">クルド問題・パイプライン</span></div>
+    <div class="data-row"><span>ロシア × イラン</span><span class="val">カスピ海・南回廊</span></div>
+    <div class="data-row"><span>湾岸 × イラン（裏）</span><span class="val">密輸・非公式エネルギー取引</span></div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion">
+    <div class="conclusion-label">Conclusion</div>
+    <div class="conclusion-text">タンカーを止めても、ランドパワーは「時間」で勝つ。</div>
+    <p class="conclusion-sub">
+      海洋封鎖は、時間積分の前では無力化される。<br>
+      そして今の中東は、まさにこの「時間戦争」の真っ只中にある。<br>
+      問うべきは「誰が勝つか」ではなく、「誰が時間を持っているか」だ。
+    </p>
+  </div>
+
+  <!-- TAGS -->
+  <div class="tags">
+    <span class="tag">#地政学</span>
+    <span class="tag">#エネルギー安全保障</span>
+    <span class="tag">#ホルムズ海峡</span>
+    <span class="tag">#パイプライン</span>
+    <span class="tag">#中東情勢</span>
+    <span class="tag">#ランドパワー</span>
+    <span class="tag">#シーパワー</span>
+    <span class="tag">#時間戦略</span>
+    <span class="tag">#地政学リスク</span>
+    <span class="tag">#国際情勢</span>
+  </div>
+
+</main>
+
+</body>
+</html>
